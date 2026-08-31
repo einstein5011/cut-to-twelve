@@ -73,19 +73,20 @@ body{background:var(--ground);color:var(--ink);font-family:var(--fb);font-size:1
   padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
 
 .hdr{position:sticky;top:0;z-index:40;background:var(--ground);
-  border-bottom:1px solid var(--line);padding:13px 18px 11px;
+  border-bottom:1px solid var(--line);
+  padding:calc(13px + env(safe-area-inset-top,0px)) calc(18px + env(safe-area-inset-right,0px)) 11px calc(18px + env(safe-area-inset-left,0px));
   display:flex;align-items:center;justify-content:space-between;gap:12px}
 .hdr h1{font-family:var(--fd);font-weight:800;font-size:20px;letter-spacing:-.025em;margin:0;line-height:1.1}
 .chip{font-family:var(--fm);font-size:10px;letter-spacing:.09em;text-transform:uppercase;font-weight:600;
   padding:4px 8px;border-radius:3px;background:var(--accent-soft);color:var(--accent-2);
   border:1px solid color-mix(in srgb,var(--accent) 30%,transparent);white-space:nowrap}
 
-.chip{cursor:pointer;font-family:var(--fm)}
+.chip{cursor:pointer;font-family:var(--fm);padding:7px 10px;min-height:32px;display:inline-flex;align-items:center;gap:1px}
 .chip .car{opacity:.7;margin-left:2px}
 .chip:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 
-.weekpick{position:sticky;top:47px;z-index:39;background:var(--surface);border-bottom:1px solid var(--line);
-  padding:14px 16px 15px;box-shadow:0 12px 24px -18px rgba(0,0,0,.5);display:flex;flex-direction:column;gap:11px;
+.weekpick{position:sticky;top:var(--hdr-h,47px);z-index:39;background:var(--surface);border-bottom:1px solid var(--line);
+  padding:14px calc(16px + env(safe-area-inset-right,0px)) 15px calc(16px + env(safe-area-inset-left,0px));box-shadow:0 12px 24px -18px rgba(0,0,0,.5);display:flex;flex-direction:column;gap:11px;
   max-width:540px;margin:0 auto}
 .wp-head{display:flex;align-items:center;justify-content:space-between;gap:10px;
   font-family:var(--fm);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);font-weight:600}
@@ -105,7 +106,7 @@ body{background:var(--ground);color:var(--ink);font-family:var(--fb);font-size:1
 .wp-key .k-now{border:1.5px solid var(--accent)}
 .wp-key .k-res{background:var(--cool-soft);border:1px solid var(--cool)}
 
-main{padding:16px 16px 26px;display:flex;flex-direction:column;gap:14px}
+main{padding:16px calc(16px + env(safe-area-inset-right,0px)) 26px calc(16px + env(safe-area-inset-left,0px));display:flex;flex-direction:column;gap:14px}
 .pane{display:none;flex-direction:column;gap:14px}
 .pane.on{display:flex}
 
@@ -805,7 +806,14 @@ Array.prototype.forEach.call(document.querySelectorAll(".tab"),function(t){
     if(t.dataset.p==="track") chart(); if(t.dataset.p==="week") planTable();
   });
 });
-window.addEventListener("resize",function(){ $("#tip").classList.remove("on"); });
+function measure(){
+  var h=document.querySelector(".hdr").offsetHeight;
+  document.documentElement.style.setProperty("--hdr-h", h+"px");
+}
+measure();
+window.addEventListener("load",measure);
+window.addEventListener("orientationchange",function(){ setTimeout(measure,250); });
+window.addEventListener("resize",function(){ measure(); $("#tip").classList.remove("on"); });
 
 $("#chip").addEventListener("click",function(){ $("#weekPanel").hidden?openPicker():closePicker(); });
 $("#wpNow").addEventListener("click",function(){ setWeek(currentWeek()); closePicker(); });
