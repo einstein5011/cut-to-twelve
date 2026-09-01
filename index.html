@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Cut to Twelve</title>
-<meta name="description" content="A 26-week cut to 12% body fat - daily calories, macros, a rolling push/pull/legs rotation and a runner's cardio plan.">
+<meta name="description" content="A 26-week cut to 12% body fat - calorie logging, macros, a rolling push/pull/legs rotation and a runner's cardio plan.">
 <meta name="theme-color" content="#EEF0F2" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0E1216" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -136,8 +136,8 @@ p{margin:0}
 .tab:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 
 /* day strip */
-.days{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
-.day{background:var(--surface-2);border:1px solid transparent;border-radius:5px;padding:8px 2px 7px;
+.days{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.day{background:var(--surface-2);border:1px solid transparent;border-radius:5px;padding:10px 2px 9px;
   cursor:pointer;text-align:center;color:var(--ink-2);font-family:var(--fm);font-size:10px;
   letter-spacing:.06em;text-transform:uppercase;font-weight:600;
   display:flex;flex-direction:column;gap:5px;align-items:center}
@@ -238,6 +238,27 @@ button.act.ghost{background:transparent;color:var(--ink-2);border-color:var(--li
 button.act.done{width:100%;padding:15px;font-size:12px;border-radius:6px}
 button.act:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 
+/* food log */
+.food-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.food-left{font-family:var(--fd);font-weight:800;font-size:44px;line-height:.9;letter-spacing:-.04em;
+  font-variant-numeric:tabular-nums}
+.food-left.over{color:var(--accent)}
+.food-left span{font-family:var(--fm);font-size:12px;font-weight:500;letter-spacing:.06em;
+  color:var(--ink-3);margin-left:7px;text-transform:uppercase}
+.food-sum{font-family:var(--fm);font-size:11.5px;color:var(--ink-3);font-variant-numeric:tabular-nums;text-align:right}
+.food-track{height:9px;border-radius:2px;background:var(--surface-2);overflow:hidden;display:flex}
+.food-track i{display:block;height:100%;background:var(--s-fat);transition:width .25s}
+.food-track i.warn{background:var(--s-carb)}
+.food-track i.over{background:var(--accent)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip-ent{font-family:var(--fm);font-size:11.5px;font-variant-numeric:tabular-nums;font-weight:500;
+  padding:6px 9px;border-radius:4px;background:var(--surface-2);color:var(--ink-2);
+  border:1px solid var(--line);cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.chip-ent::after{content:"×";color:var(--ink-3);font-size:13px;line-height:1}
+.chip-ent:hover{border-color:var(--accent);color:var(--ink)}
+.chip-ent:hover::after{color:var(--accent)}
+.chip-ent:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
 .chart-wrap{position:relative}
 svg.chart{display:block;width:100%;height:auto;overflow:visible;touch-action:pan-y}
 .legend{display:flex;gap:16px;flex-wrap:wrap}
@@ -282,6 +303,21 @@ svg.chart{display:block;width:100%;height:auto;overflow:visible;touch-action:pan
         </div>
         <div class="mbar" id="mbar"></div>
         <div class="mlegend" id="mlegend"></div>
+      </div>
+
+      <div class="card">
+        <div class="eyebrow"><span id="foodDate">Food today</span></div>
+        <div class="food-head">
+          <div class="food-left" id="foodLeft">1,850<span>left</span></div>
+          <div class="food-sum" id="foodSum">0 of 1,850</div>
+        </div>
+        <div class="food-track"><i id="foodFill" style="width:0%"></i></div>
+        <div class="form">
+          <div class="field"><label for="foodIn">Add calories</label>
+            <input type="number" id="foodIn" step="10" min="1" max="5000" inputmode="numeric" placeholder="450"></div>
+          <button class="act" id="foodAdd">Add</button>
+        </div>
+        <div class="chips" id="foodChips"></div>
       </div>
 
       <div id="today"></div>
@@ -495,10 +531,11 @@ function weeklyVolume(){
 }
 
 /* ---- storage ---- */
-var KEY="cut12.v3", state={logs:[],checks:{},start:null,pos:2};   /* pos 2 = Legs: push and pull are already done */
+var KEY="cut12.v3", state={logs:[],checks:{},start:null,pos:2,food:{}};   /* pos 2 = Legs: push and pull are already done */
 try{ var raw=localStorage.getItem(KEY); if(raw){ var p=JSON.parse(raw);
   if(p&&typeof p==="object"){ state.logs=Array.isArray(p.logs)?p.logs:[]; state.checks=p.checks||{}; state.start=p.start||null;
-    state.pos=(typeof p.pos==="number"&&p.pos>=0&&p.pos<4)?p.pos:2; } } }catch(e){}
+    state.pos=(typeof p.pos==="number"&&p.pos>=0&&p.pos<4)?p.pos:2;
+    state.food=(p.food&&typeof p.food==="object")?p.food:{}; } } }catch(e){}
 function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
 
 var $=function(s){ return document.querySelector(s); };
@@ -666,6 +703,53 @@ function today(){
   });
   wrap.appendChild(done);
   host.appendChild(wrap);
+  renderFood();
+}
+
+/* ---- food log: one running total per calendar day ---- */
+function todayKey(){ return iso(new Date()); }
+function foodTarget(){
+  var c=CYCLE[state.pos], wk=vw();
+  return isReset(wk) ? RESET.kcal : (c.rest ? REST.kcal : TRAIN.kcal);
+}
+function foodEntries(){
+  var k=todayKey(), a=state.food[k];
+  return Array.isArray(a)?a:[];
+}
+function renderFood(){
+  var list=foodEntries(), eaten=0;
+  list.forEach(function(n){ eaten+=n; });
+  var target=foodTarget(), left=target-eaten, over=left<0;
+  var d=new Date();
+  $("#foodDate").textContent="Food · "+d.toLocaleDateString(undefined,{weekday:"long",day:"numeric",month:"short"});
+  var lf=$("#foodLeft");
+  lf.className="food-left"+(over?" over":"");
+  lf.innerHTML=Math.abs(left).toLocaleString()+"<span>"+(over?"over":"left")+"</span>";
+  $("#foodSum").textContent=eaten.toLocaleString()+" of "+target.toLocaleString();
+  var pct=Math.min(100,Math.round(eaten/target*100));
+  var fill=$("#foodFill");
+  fill.style.width=pct+"%";
+  fill.className = over ? "over" : pct>85 ? "warn" : "";
+  var host=$("#foodChips"); host.innerHTML="";
+  if(!list.length){ host.appendChild(el("span","tiny","Nothing logged yet today.")); return; }
+  list.forEach(function(n,i){
+    var b=el("button","chip-ent",n.toLocaleString()); b.type="button";
+    b.setAttribute("aria-label","Remove "+n+" calories");
+    b.addEventListener("click",function(){
+      var k=todayKey(), arr=foodEntries().slice();
+      arr.splice(i,1);
+      if(arr.length) state.food[k]=arr; else delete state.food[k];
+      save(); renderFood();
+    });
+    host.appendChild(b);
+  });
+}
+function addFood(){
+  var inp=$("#foodIn"), n=Math.round(parseFloat(inp.value));
+  if(!n||isNaN(n)||n<1||n>5000){ inp.focus(); return; }
+  var k=todayKey();
+  state.food[k]=foodEntries().concat([n]);
+  save(); inp.value=""; renderFood();
 }
 
 function volTable(){
@@ -909,11 +993,14 @@ window.addEventListener("load",measure);
 window.addEventListener("orientationchange",function(){ setTimeout(measure,250); });
 window.addEventListener("resize",function(){ measure(); $("#tip").classList.remove("on"); });
 
+$("#foodAdd").addEventListener("click",addFood);
+$("#foodIn").addEventListener("keydown",function(e){ if(e.key==="Enter"){ e.preventDefault(); addFood(); } });
+
 $("#chip").addEventListener("click",function(){ $("#weekPanel").hidden?openPicker():closePicker(); });
 $("#wpNow").addEventListener("click",function(){ setWeek(currentWeek()); closePicker(); });
 document.addEventListener("keydown",function(e){ if(e.key==="Escape") closePicker(); });
 
-strip(); today(); sessions(); planTable(); volTable(); picker(); track();
+strip(); today(); sessions(); planTable(); volTable(); picker(); track(); renderFood();
 })();
 </script>
 
