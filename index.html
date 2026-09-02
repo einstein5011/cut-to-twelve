@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Cut to Twelve</title>
-<meta name="description" content="A 26-week cut to 12% body fat - calorie logging, macros, a rolling push/pull/legs rotation and a runner's cardio plan.">
+<meta name="description" content="A 56-cycle cut to 12% body fat - calorie logging, macros, a rolling push/pull/legs cycle and a runner's cardio plan.">
 <meta name="theme-color" content="#EEF0F2" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0E1216" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -278,16 +278,16 @@ svg.chart{display:block;width:100%;height:auto;overflow:visible;touch-action:pan
 <div class="app">
   <header class="hdr">
     <h1>Cut to Twelve</h1>
-    <button class="chip" id="chip" aria-expanded="false" aria-controls="weekPanel">Week 1 <span class="car">▾</span></button>
+    <button class="chip" id="chip" aria-expanded="false" aria-controls="weekPanel">Cycle 2 <span class="car">▾</span></button>
   </header>
 
   <div class="weekpick" id="weekPanel" hidden>
     <div class="wp-head">
-      <span>Pick a week</span>
+      <span>Pick a cycle</span>
       <button class="wp-now" id="wpNow">Jump to now</button>
     </div>
     <div class="wp-grid" id="wpGrid"></div>
-    <div class="wp-key"><i class="k-now"></i>this week <i class="k-res"></i>reset week</div>
+    <div class="wp-key"><i class="k-now"></i>this cycle <i class="k-res"></i>reset cycle</div>
   </div>
 
   <main>
@@ -331,26 +331,26 @@ svg.chart{display:block;width:100%;height:auto;overflow:visible;touch-action:pan
           <table>
             <thead><tr><th>Day</th><th>Gym</th><th>Run</th><th>Eat</th></tr></thead>
             <tbody>
-              <tr><td>Push</td><td>21 sets</td><td class="hi">Intervals</td><td>1,850</td></tr>
-              <tr><td>Pull</td><td>19 sets</td><td class="hi">Easy 5–9 km</td><td>1,850</td></tr>
-              <tr><td>Legs</td><td>25 sets</td><td>—</td><td>1,850</td></tr>
-              <tr><td>Rest</td><td>—</td><td>—</td><td>1,500</td></tr>
+              <tr><td>Push</td><td>19 sets</td><td>Easy 4–5 km</td><td>1,850</td></tr>
+              <tr><td>Pull</td><td>18 sets</td><td class="hi">Quality run</td><td>1,850</td></tr>
+              <tr><td>Legs</td><td>23 sets</td><td>—</td><td>1,850</td></tr>
+              <tr><td>Rest</td><td>—</td><td>—</td><td>1,450</td></tr>
             </tbody>
           </table>
         </div>
-        <p class="tiny">Four-day rotation, not fixed weekdays. Miss a day and the cycle just waits — tap Done on the Today tab to advance it. Averages 1.75 rounds a week, so every muscle gets hit close to twice.</p>
+        <p class="tiny">A cycle is Push, Pull, Legs. Two cycles a week plus one rest day — 56 cycles to the finish. Nothing is pinned to a weekday: tap Done on the Today tab and the cycle moves on.</p>
       </div>
 
       <div class="card">
         <div class="eyebrow">Weekly volume</div>
         <div class="tw"><table id="volTable"></table></div>
-        <p class="tiny">Working sets per week, warm-ups not counted. Your rule: 17 for big muscles, 9 for small.</p>
+        <p class="tiny">Working sets per week, warm-ups not counted. Two cycles a week means every muscle is trained twice. Your rule: 17 for big, 9 for small.</p>
       </div>
 
       <div class="card">
-        <div class="eyebrow">All 26 weeks</div>
+        <div class="eyebrow">All 56 cycles</div>
         <div class="tw"><table id="planTable"></table></div>
-        <p class="tiny">Train-day calories shown. Rest days are 1,500 (Thu and Sun). Reset weeks: eat 2,310 every day, lift 60% for 2 sets, runs easy only.</p>
+        <p class="tiny">Training-day calories shown — 1,850 is the ceiling. Rest days are 1,450. Reset cycles: eat 2,310 every day, lift 60% for 2 sets, runs easy only.</p>
       </div>
 
       <div id="sessions"></div>
@@ -362,7 +362,7 @@ svg.chart{display:block;width:100%;height:auto;overflow:visible;touch-action:pan
           <div class="row"><span class="k">Threshold — short phrases</span><span class="v">HR 160–167</span></div>
           <div class="row"><span class="k">Intervals — 3 words max</span><span class="v">HR 173–180</span></div>
         </div>
-        <p class="tiny">Intervals on Push day, the long easy run on Pull day — upper-body lifting doesn't interfere with either, and both sit clear of Legs. Jog 400 m between hard efforts. Time-trial 5 km in week 5 and I'll set you real paces. Treadmill at 1% incline until November; heat adds 10–15 bpm at the same effort.</p>
+        <p class="tiny">Easy run on Push day; on Pull day it alternates — intervals in odd cycles, the long easy run in even ones. So one hard run a week, and Legs day stays run-free. Jog 400 m between hard efforts. Time-trial 5 km at cycle 9 and I'll set you real paces. Treadmill at 1% incline until November; heat adds 10–15 bpm at the same effort.</p>
       </div>
 
       <div class="card">
@@ -370,7 +370,7 @@ svg.chart{display:block;width:100%;height:auto;overflow:visible;touch-action:pan
         <div class="rows">
           <div class="row"><span class="k">Hit the top of the rep range on every set</span><span class="v">+2.5 kg upper<br>+5 kg lower</span></div>
           <div class="row"><span class="k">Machines: last set of each exercise to failure</span></div>
-          <div class="row"><span class="k">Reset weeks 7, 16 and 25 — eat more, lift lighter</span></div>
+          <div class="row"><span class="k">Reset cycles 15–16, 33–34, 51–52 — eat more, lift lighter</span></div>
           <div class="row"><span class="k">Creatine 5 g</span><span class="v">every day</span></div>
           <div class="row"><span class="k">Protein across 4 meals of 30 g</span><span class="v">120 g</span></div>
         </div>
@@ -383,7 +383,7 @@ svg.chart{display:block;width:100%;height:auto;overflow:visible;touch-action:pan
           <div class="row"><span class="k">Two compounds falling for two weeks straight</span></div>
           <div class="row"><span class="k">Pinpoint pain in shin, foot or hip</span><span class="v over">Stop running</span></div>
         </div>
-        <p class="tiny">Backing off means adding 150 kcal, or taking a diet break week early.</p>
+        <p class="tiny">Backing off means adding 150 kcal, or taking a reset cycle early.</p>
       </div>
     </section>
 
@@ -392,7 +392,7 @@ svg.chart{display:block;width:100%;height:auto;overflow:visible;touch-action:pan
       <div class="card">
         <div class="eyebrow">Weight vs plan</div>
         <div class="chart-wrap" id="chartWrap">
-          <svg class="chart" id="chart" viewBox="0 0 340 180" role="img" aria-labelledby="ct"><title id="ct">Logged bodyweight against the plan line, kilograms by week</title></svg>
+          <svg class="chart" id="chart" viewBox="0 0 340 180" role="img" aria-labelledby="ct"><title id="ct">Logged bodyweight against the plan line, kilograms by cycle</title></svg>
           <div class="tip" id="tip"></div>
         </div>
         <div class="legend">
@@ -425,28 +425,18 @@ svg.chart{display:block;width:100%;height:auto;overflow:visible;touch-action:pan
         <div class="eyebrow">Milestones</div>
         <div class="tw">
           <table>
-            <thead><tr><th>Wk</th><th>Weight</th><th>BF</th><th>What you'll see</th></tr></thead>
+            <thead><tr><th>Cyc</th><th>Weight</th><th>BF</th><th>What you'll see</th></tr></thead>
             <tbody>
               <tr><td>0</td><td>75.5</td><td>24.4%</td><td>Measure your waist.</td></tr>
-              <tr><td>6</td><td>71.4</td><td>21.0%</td><td>Face and arms first.</td></tr>
-              <tr><td>12</td><td>68.5</td><td>18.2%</td><td>Waist down ~6 cm.</td></tr>
-              <tr><td>20</td><td>64.9</td><td>14.5%</td><td>Abs at rest.</td></tr>
-              <tr><td>26</td><td class="hi">62.7</td><td class="hi">11.9%</td><td>Done. Early March 2027.</td></tr>
+              <tr><td>12</td><td>71.6</td><td>21.2%</td><td>Face and arms first.</td></tr>
+              <tr><td>28</td><td>67.9</td><td>17.6%</td><td>Waist down ~7 cm.</td></tr>
+              <tr><td>44</td><td>64.6</td><td>14.2%</td><td>Abs at rest.</td></tr>
+              <tr><td>56</td><td class="hi">62.7</td><td class="hi">11.8%</td><td>Done. Mid March 2027.</td></tr>
             </tbody>
           </table>
         </div>
         <p class="tiny">Waist tape beats the scale. Your fat is trunk-heavy — 178% of expected there vs 140% in your legs — so your waist is the last thing to go and the truest signal.</p>
       </div>
-
-      <details>
-        <summary>Read the scan</summary>
-        <div class="dbody">
-          <p class="muted"><b>Your numbers are 10 weeks old.</b> The scan says 72.8 kg; you say 74–77. Everything here is built on 75.5 kg, ~24.4% fat, ~57 kg lean. Re-scan on the same machine before week 1.</p>
-          <p class="muted"><b>Legs normal, upper body isn't.</b> Legs 97.5% / 99.4% of expected lean mass. Arms 78.8% / 81.2%, trunk 85.3%. That's why four upper sessions to one leg day.</p>
-          <p class="muted"><b>Protein is your binding constraint, not calories.</b> 120 g is 1.6 g/kg — under the 1.8–2.7 range that protects muscle while dieting. At 1,750 kcal you'll lose ~0.73 kg a week, which is fast. Going lower doesn't buy much: past this point the extra loss comes increasingly out of muscle, and 12% is a ratio — losing 3 kg of lean drops your goal weight from 64.9 kg to 61.4 kg. Same percentage, noticeably less of you. Two whey shakes a day would fix this without feeling like food.</p>
-          <p class="muted"><b>The thing to sit with.</b> At 12% with your lean mass you land near <b>62–63 kg on a 181 cm frame</b>. Lean, but it will read <em>thin</em> rather than <em>cut</em> — that look needs 6–8 kg more muscle than you have. You're under six months into lifting, which is the one window where you can build and cut at once. Worth a build phase after this.</p>
-        </div>
-      </details>
 
       <p class="foot">From your InBody 270, 23 Jun 2026.<br>Not medical advice — get bloods and clearance first.</p>
     </section>
@@ -465,31 +455,34 @@ svg.chart{display:block;width:100%;height:auto;overflow:visible;touch-action:pan
 (function(){
 "use strict";
 
-var TRAIN = {kcal:1850, p:120, c:220, f:55, label:"Training day"};
-var REST  = {kcal:1500, p:120, c:130, f:55, label:"Rest day"};
+var TRAIN = {kcal:1850, p:120, c:219, f:55, label:"Training day"};
+var REST  = {kcal:1450, p:120, c:119, f:55, label:"Rest day"};
 var RESET = {kcal:2310, p:120, c:300, f:70, label:"Reset week"};
-var RESET_WEEKS = [7,16,25];
 
-/* weekly working-set targets — big 17, small 9 */
-var TARGET = {chest:17,back:17,quads:17,shoulders:17,triceps:9,biceps:9,hams:9,calves:9,abs:9};
-var MUSCLE = {chest:"Chest",back:"Back",quads:"Quads",shoulders:"Shoulders",
-              triceps:"Triceps",biceps:"Biceps",hams:"Hamstrings",calves:"Calves",abs:"Abs"};
-var ROUNDS_PER_WEEK = 7/4;   /* four-day rotation */
+var LAST=56;                                  /* cycles, two a week */
+var RESET_CYCLES=[15,16,33,34,51,52];         /* three reset weeks, two cycles each */
+function isReset(k){ return RESET_CYCLES.indexOf(k)>-1; }
+
+/* weekly working-set targets — big 17, small 9; each muscle trained twice a week */
+var TARGET={chest:17,back:17,quads:17,shoulders:17,triceps:9,biceps:9,hams:9,calves:9,abs:9};
+var MUSCLE={chest:"Chest",back:"Back",quads:"Quads",shoulders:"Shoulders",
+            triceps:"Triceps",biceps:"Biceps",hams:"Hamstrings",calves:"Calves",abs:"Abs"};
+var SESSIONS_PER_WEEK=2;
 
 /* [name, prescription, muscle, sets, note] — machine-first */
 var LIFTS = {
   push:{name:"Push",ex:[
     ["Chest press machine","4 × 6–10","chest",4,"Add weight once you clear 10 clean reps."],
     ["Incline chest press machine","3 × 8–12","chest",3,""],
-    ["Pec deck","3 × 12–15","chest",3,"Squeeze at the middle, control the stretch."],
+    ["Pec deck","2 × 12–15","chest",2,"Squeeze at the middle, control the stretch."],
     ["Shoulder press machine","3 × 8–12","shoulders",3,""],
-    ["Cable lateral raise","3 × 12–15","shoulders",3,"Your scan's weak point. Earn these."],
+    ["Cable lateral raise","2 × 12–15","shoulders",2,"Your scan's weak point. Earn these."],
     ["Rope pushdown","3 × 10–15","triceps",3,""],
     ["Overhead cable extension","2 × 10–12","triceps",2,""]]},
   pull:{name:"Pull",ex:[
     ["Wide-grip lat pulldown","4 × 8–12","back",4,"Elbows down, not back."],
     ["Chest-supported row machine","3 × 8–12","back",3,"Pad takes your lower back out of it."],
-    ["Seated cable row","3 × 10–12","back",3,""],
+    ["Seated cable row","2 × 10–12","back",2,""],
     ["Reverse pec deck","2 × 15–20","shoulders",2,""],
     ["Cable face pull","2 × 15–20","shoulders",2,"Shoulder insurance. Don't skip."],
     ["Cable curl","3 × 10–12","biceps",3,""],
@@ -497,45 +490,45 @@ var LIFTS = {
   legs:{name:"Legs",ex:[
     ["Leg press","4 × 8–12","quads",4,"Feet mid-platform, knees track over toes."],
     ["Hack squat machine","3 × 8–12","quads",3,""],
-    ["Leg extension","3 × 12–15","quads",3,""],
+    ["Leg extension","2 × 12–15","quads",2,""],
     ["Seated leg curl","3 × 10–12","hams",3,""],
     ["Lying leg curl","2 × 10–15","hams",2,""],
     ["Standing calf raise machine","3 × 10–15","calves",3,"Two-second pause at the bottom."],
     ["Seated calf raise","2 × 12–20","calves",2,""],
-    ["Cable crunch","3 × 12–15","abs",3,""],
+    ["Cable crunch","2 × 12–15","abs",2,""],
     ["Hanging knee raise","2 × 10–15","abs",2,"Slow down, no swinging."]]}
 };
 
-/* the rotation — position advances when you finish a session, not by weekday */
-var CYCLE = [
-  {id:"push", name:"Push", lift:"push", run:"push",  rest:false},
-  {id:"pull", name:"Pull", lift:"pull", run:"pull",  rest:false},
-  {id:"legs", name:"Legs", lift:"legs", run:null,    rest:false},
-  {id:"rest", name:"Rest", lift:null,   run:null,    rest:true}
-];
+/* one cycle = Push, Pull, Legs. Rest is a day you take, not a slot in the cycle. */
+var SLOTS=["push","pull","legs"];
 
 function setsFor(key){
-  var out={};
-  LIFTS[key].ex.forEach(function(x){ out[x[2]]=(out[x[2]]||0)+x[3]; });
-  return out;
+  var out={}; LIFTS[key].ex.forEach(function(x){ out[x[2]]=(out[x[2]]||0)+x[3]; }); return out;
 }
 function weeklyVolume(){
   var per={};
-  ["push","pull","legs"].forEach(function(k){
-    var s=setsFor(k);
-    for(var m in s) per[m]=(per[m]||0)+s[m];
-  });
-  var out={};
-  for(var m in per) out[m]=per[m]*ROUNDS_PER_WEEK;
-  return out;
+  SLOTS.forEach(function(k){ var t=setsFor(k); for(var m in t) per[m]=(per[m]||0)+t[m]; });
+  var out={}; for(var m in per) out[m]=per[m]*SESSIONS_PER_WEEK; return out;
 }
 
 /* ---- storage ---- */
-var KEY="cut12.v3", state={logs:[],checks:{},start:null,pos:2,food:{}};   /* pos 2 = Legs: push and pull are already done */
-try{ var raw=localStorage.getItem(KEY); if(raw){ var p=JSON.parse(raw);
-  if(p&&typeof p==="object"){ state.logs=Array.isArray(p.logs)?p.logs:[]; state.checks=p.checks||{}; state.start=p.start||null;
-    state.pos=(typeof p.pos==="number"&&p.pos>=0&&p.pos<4)?p.pos:2;
-    state.food=(p.food&&typeof p.food==="object")?p.food:{}; } } }catch(e){}
+var KEY="cut12.v4", state={logs:[],checks:{},start:null,food:{},cycle:2,slot:0,resting:true};
+(function(){
+  var raw=null;
+  try{ raw=localStorage.getItem(KEY)||localStorage.getItem("cut12.v3"); }catch(e){}
+  if(!raw) return;
+  var p; try{ p=JSON.parse(raw); }catch(e){ return; }
+  if(!p||typeof p!=="object") return;
+  state.logs=Array.isArray(p.logs)?p.logs:[];
+  state.checks=p.checks||{};
+  state.start=p.start||null;
+  state.food=(p.food&&typeof p.food==="object")?p.food:{};
+  if(typeof p.cycle==="number"){                 /* v4 */
+    state.cycle=Math.max(1,Math.min(LAST,p.cycle));
+    state.slot=(typeof p.slot==="number"&&p.slot>=0&&p.slot<3)?p.slot:0;
+    state.resting=!!p.resting;
+  }
+})();
 function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
 
 var $=function(s){ return document.querySelector(s); };
@@ -543,42 +536,38 @@ function el(t,c,x){ var n=document.createElement(t); if(c) n.className=c; if(x!=
 function fmt(n,d){ return Number(n).toFixed(d==null?1:d); }
 function iso(dt){ return new Date(dt.getTime()-dt.getTimezoneOffset()*6e4).toISOString().slice(0,10); }
 
-/* ---- plan curve: intake 1900, TDEE falls with bodyweight, breaks at 7/16/25 ---- */
-var LAST=26;
-function isReset(k){ return RESET_WEEKS.indexOf(k)>-1; }
+/* ---- plan curve: two cycles a week, 1,850 training / 1,450 rest ---- */
 var PLAN=[]; (function(){ var w=75.5; PLAN.push({w:0,kg:w});
   for(var k=1;k<=LAST;k++){
-    if(isReset(k)){ w+=0.2; }
-    else { var tdee=2550-24*(75.5-w); w-=Math.max(0.2,(tdee-1750)*7/7700); }
+    if(isReset(k)){ w+=0.1; }
+    else { var tdee=2550-24*(75.5-w); w-=Math.max(0.1,(tdee-1794)*7/7700/2); }
     PLAN.push({w:k,kg:w});
   }})();
 function planAt(k){ k=Math.max(0,Math.min(LAST,Math.round(k))); return PLAN[k].kg; }
 
-/* running by week — intervals on Push day, the long easy run on Pull day */
+/* running: easy run on Push day, the quality run on Pull day —
+   intervals on odd cycles, the long easy run on even ones. */
 function runFor(k){
-  if(k<=4)  return {push:"4 km easy + 4×100 m strides", pull:"5 km easy", km:16};
-  if(k<=12) return {push:"2 km w/u · 6×400 m hard · 1 km c/d", pull:"8 km easy", km:26};
-  return {push:"2 km w/u · 2×2 km threshold · 1 km c/d", pull:"9 km easy", km:30};
+  var hard = (k%2)===1;
+  if(k<=8)  return {push:"4 km easy", pull: hard?"4 km easy + 6×100 m strides":"6 km easy", km:18};
+  if(k<=26) return {push:"5 km easy", pull: hard?"2 km w/u · 6×400 m hard · 1 km c/d":"8 km easy", km:25};
+  return {push:"5 km easy", pull: hard?"2 km w/u · 2×2 km threshold · 1 km c/d":"10 km easy", km:28};
 }
 
-function currentWeek(){
-  if(!state.start) return 1;
-  var ms=Date.now()-new Date(state.start+"T00:00:00").getTime();
-  return Math.max(1,Math.min(LAST,Math.floor(ms/6048e5)+1));
-}
-var viewWeek=null;                       /* null = follow the calendar */
-function vw(){ return viewWeek||currentWeek(); }
-function setWeek(k){ viewWeek=(k===currentWeek())?null:k; today(); planTable(); picker(); head(); }
+function currentCycle(){ return state.cycle; }
+var viewWeek=null;                       /* null = follow where you actually are */
+function vw(){ return viewWeek||currentCycle(); }
+function setWeek(k){ viewWeek=(k===currentCycle())?null:k; today(); planTable(); picker(); head(); }
 
 function picker(){
   var g=$("#wpGrid"); g.innerHTML="";
-  var now=currentWeek(), cur=vw();
+  var now=currentCycle(), cur=vw();
   for(var k=1;k<=LAST;k++){(function(k){
     var b=document.createElement("button"); b.type="button"; b.textContent=k;
     if(isReset(k)) b.setAttribute("data-reset","1");
     if(k===now) b.setAttribute("data-now","1");
     b.setAttribute("aria-pressed",k===cur?"true":"false");
-    b.setAttribute("aria-label","Week "+k+(isReset(k)?", reset week":""));
+    b.setAttribute("aria-label","Cycle "+k+(isReset(k)?", reset":""));
     b.addEventListener("click",function(){ setWeek(k); closePicker(); });
     g.appendChild(b);
   })(k);}
@@ -589,12 +578,18 @@ function closePicker(){ $("#weekPanel").hidden=true; $("#chip").setAttribute("ar
 /* ---- today ---- */
 function strip(){
   var st=$("#dayStrip"); st.innerHTML="";
-  CYCLE.forEach(function(c,i){
+  SLOTS.concat(["rest"]).forEach(function(k,i){
+    var isRest=(k==="rest");
     var b=el("button","day"); b.type="button";
-    b.setAttribute("aria-pressed", i===state.pos?"true":"false");
-    b.setAttribute("data-on", c.rest?"0":"1");
-    b.appendChild(el("span",null,c.name)); b.appendChild(el("span","dot"));
-    b.addEventListener("click",function(){ state.pos=i; save(); strip(); today(); });
+    var on = isRest ? state.resting : (!state.resting && state.slot===i);
+    b.setAttribute("aria-pressed", on?"true":"false");
+    b.setAttribute("data-on", isRest?"0":"1");
+    b.appendChild(el("span",null,isRest?"Rest":LIFTS[k].name));
+    b.appendChild(el("span","dot"));
+    b.addEventListener("click",function(){
+      if(isRest){ state.resting=true; } else { state.resting=false; state.slot=i; }
+      save(); strip(); today();
+    });
     st.appendChild(b);
   });
 }
@@ -657,50 +652,63 @@ function liftCard(key,tick,wk){
   c.appendChild(ul); return c;
 }
 
-function runCard(key,wk){
-  wk=wk||1;
-  var r=runFor(wk), reset=isReset(wk), c=el("div","card");
-  var isHard = key==="push";
-  var title  = (isHard && !reset) ? "Intervals" : (key==="pull" ? "Long easy run" : "Easy run");
-  var detail = reset ? "5 km easy" : (isHard ? r.push : r.pull);
-  var hr     = reset ? "HR 122–141 · reset week, nothing hard"
-                     : (isHard ? "HR 173–180 on the hard reps" : "HR 122–141 · full sentences");
+function runCard(key,cyc){
+  cyc=cyc||1;
+  var r=runFor(cyc), reset=isReset(cyc), c=el("div","card");
+  var hard = key==="pull" && (cyc%2)===1;
+  var detail = reset ? "5 km easy" : (key==="push" ? r.push : r.pull);
+  var title  = reset ? "Easy run" : (key==="push" ? "Easy run" : (hard ? "Intervals" : "Long easy run"));
+  var hr     = reset ? "HR 122–141 · reset, nothing hard"
+                     : (hard ? "HR 173–180 on the hard reps" : "HR 122–141 · full sentences");
   var e=el("div","eyebrow"); e.appendChild(el("span",null,"Run")); c.appendChild(e);
-  c.appendChild(el("h3","sub",reset?"Easy run":title));
+  c.appendChild(el("h3","sub",title));
   c.appendChild(el("p","tiny",detail+" · "+hr));
   return c;
 }
 
 function today(){
-  var c=CYCLE[state.pos], wk=vw(), reset=isReset(wk);
-  var m = reset ? RESET : (c.rest?REST:TRAIN);
-  $("#dayName").textContent=c.rest?"Rest day":(c.name+" day");
+  var cyc=vw(), reset=isReset(cyc), resting=state.resting;
+  var key = resting ? null : SLOTS[state.slot];
+  var m = reset ? RESET : (resting?REST:TRAIN);
+  $("#dayName").textContent = resting ? "Rest day" : (LIFTS[key].name+" · cycle "+cyc);
   $("#kcal").innerHTML=m.kcal.toLocaleString()+'<span>kcal</span>';
-  var chip=$("#dayType"); chip.textContent=m.label; chip.className="pill"+(c.rest&&!reset?"":" hot");
+  var chip=$("#dayType"); chip.textContent=m.label; chip.className="pill"+(resting&&!reset?"":" hot");
   macros(m);
+
   var host=$("#today"); host.innerHTML="";
   var wrap=el("div"); wrap.style.display="flex"; wrap.style.flexDirection="column"; wrap.style.gap="14px";
   if(reset){
     var r=el("div","flag");
-    r.innerHTML="<b>Week "+wk+" is a reset week.</b> Eat "+RESET.kcal.toLocaleString()+" every day, lift at 60% for 2 sets, keep every run easy. Three of these in the plan. Don't skip them.";
+    r.innerHTML="<b>Cycle "+cyc+" is a reset cycle.</b> Eat "+RESET.kcal.toLocaleString()+" every day, lift at 60% for 2 sets, keep every run easy. Six of these across the plan. Don't skip them.";
     wrap.appendChild(r);
   }
-  if(c.lift) wrap.appendChild(liftCard(c.lift,true,wk));
-  if(c.run)  wrap.appendChild(runCard(c.run,wk));
-  if(c.rest){
+  if(key){
+    wrap.appendChild(liftCard(key,true,cyc));
+    if(key!=="legs") wrap.appendChild(runCard(key,cyc));
+  } else {
     var rc=el("div","card");
     rc.appendChild(el("h3","sub","Rest"));
-    rc.appendChild(el("p","muted","Walk, stretch, sleep eight hours. This is where the muscle survives."));
+    rc.appendChild(el("p","muted","Walk, stretch, sleep eight hours. Two cycles a week means one rest day — take it, then pick up at Push."));
     wrap.appendChild(rc);
   }
-  var nxt=CYCLE[(state.pos+1)%CYCLE.length];
-  var done=el("button","act done"); done.type="button";
-  done.textContent=(c.rest?"Rested":"Done")+" — next up "+nxt.name;
-  done.addEventListener("click",function(){
-    if(c.lift) LIFTS[c.lift].ex.forEach(function(_,i){ delete state.checks[c.lift+"|"+i]; });
-    state.pos=(state.pos+1)%CYCLE.length; save(); strip(); today();
-    window.scrollTo({top:0,behavior:"instant"});
-  });
+
+  var nextName, done=el("button","act done"); done.type="button";
+  if(resting){
+    nextName=LIFTS[SLOTS[state.slot]].name;
+    done.textContent="Rested — start "+nextName+", cycle "+state.cycle;
+    done.addEventListener("click",function(){ state.resting=false; save(); strip(); today(); window.scrollTo({top:0,behavior:"instant"}); });
+  } else {
+    var last=(state.slot===SLOTS.length-1);
+    nextName=last ? ("cycle "+Math.min(LAST,state.cycle+1)) : LIFTS[SLOTS[state.slot+1]].name;
+    done.textContent="Done — "+(last?"cycle "+state.cycle+" complete":"next up "+nextName);
+    done.addEventListener("click",function(){
+      LIFTS[SLOTS[state.slot]].ex.forEach(function(_,i){ delete state.checks[SLOTS[state.slot]+"|"+i]; });
+      if(last){ state.cycle=Math.min(LAST,state.cycle+1); state.slot=0; state.resting=true; }
+      else { state.slot++; }
+      viewWeek=null; save(); strip(); today(); head(); planTable();
+      window.scrollTo({top:0,behavior:"instant"});
+    });
+  }
   wrap.appendChild(done);
   host.appendChild(wrap);
   renderFood();
@@ -709,25 +717,19 @@ function today(){
 /* ---- food log: one running total per calendar day ---- */
 function todayKey(){ return iso(new Date()); }
 function foodTarget(){
-  var c=CYCLE[state.pos], wk=vw();
-  return isReset(wk) ? RESET.kcal : (c.rest ? REST.kcal : TRAIN.kcal);
+  return isReset(vw()) ? RESET.kcal : (state.resting ? REST.kcal : TRAIN.kcal);
 }
-function foodEntries(){
-  var k=todayKey(), a=state.food[k];
-  return Array.isArray(a)?a:[];
-}
+function foodEntries(){ var a=state.food[todayKey()]; return Array.isArray(a)?a:[]; }
 function renderFood(){
   var list=foodEntries(), eaten=0;
   list.forEach(function(n){ eaten+=n; });
   var target=foodTarget(), left=target-eaten, over=left<0;
-  var d=new Date();
-  $("#foodDate").textContent="Food · "+d.toLocaleDateString(undefined,{weekday:"long",day:"numeric",month:"short"});
+  $("#foodDate").textContent="Food · "+new Date().toLocaleDateString(undefined,{weekday:"long",day:"numeric",month:"short"});
   var lf=$("#foodLeft");
   lf.className="food-left"+(over?" over":"");
   lf.innerHTML=Math.abs(left).toLocaleString()+"<span>"+(over?"over":"left")+"</span>";
   $("#foodSum").textContent=eaten.toLocaleString()+" of "+target.toLocaleString();
-  var pct=Math.min(100,Math.round(eaten/target*100));
-  var fill=$("#foodFill");
+  var pct=Math.min(100,Math.round(eaten/target*100)), fill=$("#foodFill");
   fill.style.width=pct+"%";
   fill.className = over ? "over" : pct>85 ? "warn" : "";
   var host=$("#foodChips"); host.innerHTML="";
@@ -736,8 +738,7 @@ function renderFood(){
     var b=el("button","chip-ent",n.toLocaleString()); b.type="button";
     b.setAttribute("aria-label","Remove "+n+" calories");
     b.addEventListener("click",function(){
-      var k=todayKey(), arr=foodEntries().slice();
-      arr.splice(i,1);
+      var k=todayKey(), arr=foodEntries().slice(); arr.splice(i,1);
       if(arr.length) state.food[k]=arr; else delete state.food[k];
       save(); renderFood();
     });
@@ -747,8 +748,7 @@ function renderFood(){
 function addFood(){
   var inp=$("#foodIn"), n=Math.round(parseFloat(inp.value));
   if(!n||isNaN(n)||n<1||n>5000){ inp.focus(); return; }
-  var k=todayKey();
-  state.food[k]=foodEntries().concat([n]);
+  state.food[todayKey()]=foodEntries().concat([n]);
   save(); inp.value=""; renderFood();
 }
 
@@ -779,12 +779,12 @@ function volTable(){
 function planTable(){
   var t=$("#planTable"); t.innerHTML="";
   var th=document.createElement("thead");
-  th.innerHTML="<tr><th>Wk</th><th>Eat</th><th>Run</th><th>Target kg</th><th>Note</th></tr>";
+  th.innerHTML="<tr><th>Cyc</th><th>Eat</th><th>Run</th><th>Target kg</th><th>Note</th></tr>";
   t.appendChild(th);
   var tb=document.createElement("tbody"), now=vw();
   for(var k=1;k<=LAST;k++){
     var reset=isReset(k), r=runFor(k), tr=document.createElement("tr");
-    var note = reset ? "Reset" : k===5 ? "5 km time trial" : k===13 ? "Threshold starts" : k===LAST ? "Goal" : "";
+    var note = reset ? "Reset" : k===9 ? "5 km time trial" : k===27 ? "Threshold starts" : k===LAST ? "Goal" : "";
     var cells=[
       String(k),
       reset ? "2,310" : "1,850",
@@ -840,9 +840,9 @@ function roll(){
   });
   return out;
 }
-function wkOf(ds){
+function wkOf(ds){   /* cycles elapsed — two a week, so 3.5 days each */
   var base=state.start || (sorted()[0]&&sorted()[0].d); if(!base) return 0;
-  return Math.max(0,(new Date(ds+"T00:00:00").getTime()-new Date(base+"T00:00:00").getTime())/6048e5);
+  return Math.max(0,(new Date(ds+"T00:00:00").getTime()-new Date(base+"T00:00:00").getTime())/(3.5*864e5));
 }
 
 var W=340,H=180,PL=30,PR=10,PT=12,PB=22;
@@ -858,11 +858,11 @@ function chart(){
     var t=mk("text",{x:PL-7,y:ys(kg)+3.5,"text-anchor":"end",fill:"var(--ink-3)","font-size":"9","font-family":"var(--fm)"});
     t.textContent=kg; svg.appendChild(t);
   });
-  [0,7,13,20,26].forEach(function(w){
+  [0,14,28,42,56].forEach(function(w){
     var t=mk("text",{x:xs(w),y:H-6,"text-anchor":"middle",fill:"var(--ink-3)","font-size":"9","font-family":"var(--fm)"});
-    t.textContent="w"+w; svg.appendChild(t);
+    t.textContent="c"+w; svg.appendChild(t);
   });
-  [7,16,25].forEach(function(w){
+  [15,33,51].forEach(function(w){
     svg.appendChild(mk("line",{x1:xs(w),x2:xs(w),y1:PT,y2:H-PB,stroke:"var(--line-2)","stroke-width":1,"stroke-dasharray":"2 3"}));
   });
   svg.appendChild(mk("path",{d:PLAN.map(function(p,i){ return (i?"L":"M")+fmt(xs(p.w),1)+" "+fmt(ys(p.kg),1); }).join(" "),
@@ -899,9 +899,9 @@ function stats(){
   var host=$("#stats"); host.innerHTML="";
   var R=roll(), rows=[];
   if(R.length){
-    var cur=R[R.length-1].avg, wk=currentWeek(), tgt=planAt(wk), d=cur-tgt;
+    var cur=R[R.length-1].avg, wk=currentCycle(), tgt=planAt(wk), d=cur-tgt;
     rows.push(["7-day average",fmt(cur,1)+" kg",""]);
-    rows.push(["Plan, week "+wk,fmt(tgt,1)+" kg",""]);
+    rows.push(["Plan, cycle "+wk,fmt(tgt,1)+" kg",""]);
     rows.push(["You vs plan",(d>0?"+":"")+fmt(d,1)+" kg",Math.abs(d)<0.8?"ok":d>0?"over":"under"]);
     rows.push(["Lost so far",fmt(Math.max(0,R[0].avg-cur),1)+" kg","ok"]);
     var rc=R.filter(function(r){ return new Date(r.d+"T00:00:00").getTime()>Date.now()-15*864e5; });
@@ -937,7 +937,7 @@ function logList(){
 }
 
 function head(){
-  $("#chip").innerHTML = "Week "+vw()+" / "+LAST+' <span class="car">\u25BE</span>';
+  $("#chip").innerHTML = "Cycle "+vw()+" / "+LAST+' <span class="car">\u25BE</span>';
 }
 function track(){ chart(); stats(); logList(); head(); }
 
@@ -997,7 +997,7 @@ $("#foodAdd").addEventListener("click",addFood);
 $("#foodIn").addEventListener("keydown",function(e){ if(e.key==="Enter"){ e.preventDefault(); addFood(); } });
 
 $("#chip").addEventListener("click",function(){ $("#weekPanel").hidden?openPicker():closePicker(); });
-$("#wpNow").addEventListener("click",function(){ setWeek(currentWeek()); closePicker(); });
+$("#wpNow").addEventListener("click",function(){ setWeek(currentCycle()); closePicker(); });
 document.addEventListener("keydown",function(e){ if(e.key==="Escape") closePicker(); });
 
 strip(); today(); sessions(); planTable(); volTable(); picker(); track(); renderFood();
